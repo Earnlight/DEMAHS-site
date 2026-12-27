@@ -22,6 +22,48 @@
 // ══════════════════════════════════════════════════════════════════════════
 const SITE_UPDATES = [
   {
+    date: '2026-12-27',
+    book: 'advice.html',
+    title: 'Advice',
+    page: 1,
+    note: 'Four sample pages on making decisions, asking for advice, and learning from the outcome.',
+  },
+  {
+    date: '2026-12-27',
+    book: 'light-as-meaning.html',
+    title: 'Light as Meaning',
+    page: 1,
+    note: 'Four sample pages on noticing and sharing meaning in ordinary life.',
+  },
+  {
+    date: '2026-12-27',
+    book: 'how-to-build-your-light.html',
+    title: 'How to Build Light',
+    page: 1,
+    note: 'Four sample pages on building habits through attention, reflection, and practice.',
+  },
+  {
+    date: '2026-12-27',
+    book: 'purity.html',
+    title: 'Purity',
+    page: 1,
+    note: 'Four sample pages on examining intentions and bringing actions into line with them.',
+  },
+  {
+    date: '2026-12-27',
+    book: 'our-heart.html',
+    title: 'Our Heart',
+    page: 1,
+    note: 'Four sample pages on understanding feelings and putting care into practice.',
+  },
+  {
+    date: '2026-12-27',
+    book: 'library.html',
+    title: 'Library and e-reader updates',
+    page: null,
+    note: 'Explore the Daily Gem archive, collect passages and notes in Your Light, and browse chapter covers with titles beneath the artwork.',
+  },
+  {
     date: '2026-09-04',
     book: 'hellfire.html',
     title: 'Hellfire',
