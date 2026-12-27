@@ -1,0 +1,57 @@
+/* Keep these layout rules on a separate URL so a newly loaded page gets the
+   corrected initials even while an older worker still serves its base styles. */
+@font-face {
+  font-family:'Cinzel Initial';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('../fonts/cinzel-latin-wght-normal.woff2') format('woff2');
+  /* Cinzel’s Q has a long swash. Use the serif fallback for Q and q in frames. */
+  unicode-range:U+0-50, U+52-70, U+72-10FFFF;
+}
+
+.realm-manuscript .dropcap,
+.dem-app .dem-reading-content .dem-illuminated-initial {
+  --capital-vine:url('../images/manuscript-vine.svg');
+  --capital-vine-width:.17em;
+  --capital-vine-inset:.04em;
+  --capital-fill:none;
+  display:inline-block;
+  float:none;
+  vertical-align:baseline;
+  font-family:'Cinzel Initial',Georgia,serif!important;
+  /* Reserve the side bands and a gap beyond each vine for the letter’s ink. */
+  padding-inline:.33em;
+  background-image:var(--capital-vine), var(--capital-vine), var(--capital-fill);
+  background-position:left var(--capital-vine-inset) center, right var(--capital-vine-inset) center, center;
+  background-size:var(--capital-vine-width) calc(100% - .18em), var(--capital-vine-width) calc(100% - .18em), 100% 100%;
+  background-repeat:no-repeat;
+}
+
+.realm-manuscript .dropcap {
+  font-size:min(4.5em, 24vw);
+  font-weight:400;
+  line-height:1.06;
+  padding-block-end:.08em;
+  margin:0 .1em 0 0;
+}
+
+.dem-app .dem-reading-content .dem-illuminated-initial {
+  --capital-fill:linear-gradient(135deg,#fff5bd38,transparent 48%,#e5ba4912);
+  margin:0 .12em 0 0;
+}
+
+.dem-app[data-view=pages] .dem-illuminated-initial {
+  /* Older reader scripts do not report the column height during an update. */
+  --capital-column-height:var(--dem-page-height, max(60px, 100dvh - 225px));
+  --capital-max-size:max(1em, calc((var(--capital-column-height) - 12px) / 1.5));
+  font-size:min(4.5em, var(--capital-max-size));
+}
+@media (max-width:760px) {
+  .dem-reading-content .dem-illuminated-initial {
+    font-size:min(4em, 24vw);
+  }
+  .dem-app[data-view=pages] .dem-illuminated-initial {
+    font-size:min(4em, 24vw, var(--capital-max-size));
+  }
+}

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="dark">
+<head>
+<meta charset="UTF-8">
+<!-- Shared realm presentation; content and original reader scripts remain below. -->
+<script src="assets/scripts/appearance.js" defer></script>
+<link rel="preload" href="assets/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="The DEMAHS — Updates" href="/feed.xml">
+<meta name="theme-color" content="#101f14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The DEMAHS — Welcome</title>
+<meta name="description" content="INPUT">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The DEMAHS">
+<meta property="og:description" content="INPUT">
+<meta property="og:url" content="https://www.demahs.com/">
+<meta property="og:image" content="https://www.demahs.com/android-chrome-512x512.png">
+<meta property="og:site_name" content="The DEMAHS — EARNLIGHT">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The DEMAHS">
+<meta name="twitter:description" content="INPUT">
+<meta name="twitter:image" content="https://www.demahs.com/android-chrome-512x512.png">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --void: #0d0b05;
+    --bg: #1d1a0e;
+    --gold: #e3c14d;
+    --gold-light: #f5dd8c;
+    --ember: #b9752e;
+    --ink-dim: rgba(227, 193, 77, 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: var(--void);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--gold-light);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO — no glow of its own; the starfield behind it (see .cosmic-bg)
+     is the only background. ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(32px, 8vh, 80px) 24px;
+  }
+
+  .hero-ornament {
+    font-size: clamp(0.85rem, 2.4vw, 1.2rem);
+    color: var(--ink-dim);
+    letter-spacing: 0.55em;
+    margin-bottom: 1.1em;
+    opacity: 0;
+    animation: riseIn 1.1s 0.5s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.55rem, 1.3vw, 0.7rem);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.9em;
+    opacity: 0;
+    animation: riseIn 1.1s 0.7s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.6rem, 9vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--gold-light);
+    text-shadow: 0 0 90px rgba(227, 193, 77, 0.4), 0 0 30px rgba(227, 193, 77, 0.18), 0 2px 24px rgba(0,0,0,0.6);
+    opacity: 0;
+    animation: riseIn 1.2s 0.9s ease both;
+  }
+
+  .hero-divider {
+    width: 44px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.3em auto 1.5em;
+    opacity: 0;
+    animation: riseIn 1s 1.15s ease both;
+  }
+
+  /* ── ACRONYM — D · E · M · A · H · S, each letter igniting in turn to spell out what the title means ──
+     Never wraps: on narrow phones it shrinks to fit one row (see the mobile
+     media query below); overflow-x is a safety net, not the intended path. */
+  .acronym {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(8px, 1.8vw, 18px);
+    margin-bottom: clamp(1.6em, 4vw, 2.2em);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .acronym::-webkit-scrollbar { display: none; }
+
+  .acr-letter {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4.2vw, 2.6rem);
+    color: var(--ember);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    opacity: 0;
+    animation: ignite 0.7s var(--delay, 0s) ease both;
+  }
+
+  .acr-letter.acr-self { margin-left: clamp(18px, 4vw, 38px); }
+
+  .acr-word {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(0.6rem, 1.5vw, 0.78rem);
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
+    opacity: 0;
+    animation: riseIn 0.7s calc(var(--delay, 0s) + 0.35s) ease both;
+  }
+
+  /* Arrows read the chain left to right: Discovery leads to Expression, to Media, to Artistry, to Heightened.
+     Self stands apart (see .acr-self above) -- it's the result, not another link. */
+  .acr-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    font-size: clamp(1.5rem, 4.2vw, 2.6rem);
+    color: var(--ink-dim);
+    opacity: 0;
+    animation: riseIn 0.7s var(--delay, 0s) ease both;
+  }
+
+  .acr-arrow-spacer {
+    visibility: hidden;
+  }
+
+  .acr-arrow-glyph {
+    font-size: clamp(0.6rem, 1.5vw, 0.78rem);
+  }
+
+  @keyframes ignite {
+    0%   { opacity: 0; transform: translateY(10px) scale(0.9); color: var(--ember); text-shadow: none; }
+    60%  { color: var(--gold-light); text-shadow: 0 0 24px rgba(245, 221, 140, 0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); color: var(--gold-light); text-shadow: 0 0 16px rgba(227, 193, 77, 0.35); }
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tagline {
+    max-width: 46ch;
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--gold-light);
+    opacity: 0;
+    animation: riseIn 1.1s 2.35s ease both;
+  }
+
+  .hero-author {
+    font-size: clamp(0.85rem, 1.9vw, 1.05rem);
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-top: 1.3em;
+    opacity: 0;
+    animation: riseIn 1s 2.55s ease both;
+  }
+
+  .hero-cta {
+    margin-top: clamp(2em, 5vw, 2.8em);
+    opacity: 0;
+    animation: riseIn 1s 2.75s ease both;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.72rem, 1.6vw, 0.85rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--void);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, var(--ember));
+    padding: 1em 1.8em;
+    border-radius: 3px;
+    text-decoration: none;
+    box-shadow: 0 10px 34px rgba(0,0,0,0.5), 0 0 24px rgba(227,193,77,0.2);
+    transition: transform 0.25s, box-shadow 0.3s;
+  }
+
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.55), 0 0 34px rgba(227,193,77,0.35); }
+  .cta-btn .arrow { transition: transform 0.25s; }
+  .cta-btn:hover .arrow { transform: translateX(5px); }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: clamp(20px, 4vh, 36px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2rem;
+    color: var(--ink-dim);
+    opacity: 0;
+    animation: riseIn 1s 3s ease both, bob 2.4s 4s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50%      { transform: translate(-50%, 8px); }
+  }
+
+  /* ── ABOUT — a quieter second act, placeholder copy for the author to replace ── */
+  .about {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: clamp(72px, 12vw, 140px) 24px clamp(56px, 9vw, 100px);
+    text-align: center;
+  }
+
+  .about-label {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.5rem, 1.2vw, 0.62rem);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 1.4em;
+  }
+
+  .about p {
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(245, 221, 140, 0.82);
+    font-style: italic;
+  }
+
+  .about p + p { margin-top: 1.3em; }
+
+  .about .placeholder-note {
+    display: block;
+    margin-top: 2.4em;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(227, 193, 77, 0.35);
+  }
+
+  /* Below-the-fold content fades up into place as the reader scrolls to
+     it, the same reveal used throughout the site (see introduction.html's
+     .manuscript p) -- the hero above already fades in on load since it's
+     visible from the first frame. */
+  .about-label, .about p, .about .placeholder-note, footer {
+    opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .about-label.visible, .about p.visible, .about .placeholder-note.visible, footer.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about-label, .about p, .about .placeholder-note, footer { opacity: 1; transform: none; transition: none; }
+  }
+
+  footer {
+    text-align: center;
+    padding: clamp(24px, 5vw, 40px) 24px clamp(40px, 7vw, 64px);
+    border-top: 1px solid rgba(227, 193, 77, 0.12);
+  }
+
+  footer p {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.5rem, 1.1vw, 0.6rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(227, 193, 77, 0.4);
+  }
+
+  footer p.visit-counter {
+    margin-top: 0.8em;
+    font-size: clamp(0.44rem, 1vw, 0.54rem);
+    color: rgba(227, 193, 77, 0.28);
+  }
+
+  @media (max-width: 600px) {
+    .acronym { gap: 5px; }
+    .acr-letter, .acr-arrow { font-size: clamp(1rem, 5.6vw, 1.35rem); }
+    .acr-word, .acr-arrow-glyph { font-size: clamp(0.46rem, 2.3vw, 0.58rem); }
+    .acr-letter.acr-self { margin-left: 9px; }
+  }
+
+  /* ── COSMIC ATMOSPHERE — a twinkling starfield, the only background.
+     Pure decoration: fixed, non-interactive, always behind real content. ── */
+  .cosmic-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  #starfield { position: absolute; inset: 0; }
+</style>
+
+<link rel="preload" href="assets/images/web/celestial-realm-mobile.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" href="assets/images/web/celestial-realm.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/styles/realm.css">
+<script src="assets/scripts/realm.js" defer></script>
+</head>
+<body class="realm-page realm-home">
+<div id="realm-navigation"><noscript><nav class="realm-noscript" aria-label="Main navigation"><a href="index.html">DEMAHS</a><a href="library.html">Library</a><a href="introduction.html">Introduction</a></nav></noscript></div>
+
+
+<div class="cosmic-bg" aria-hidden="true">
+  <canvas id="starfield"></canvas>
+</div>
+
+<main id="main-content" tabindex="-1">
+<section class="realm-stage" aria-label="Welcome to DEMAHS">
+  <picture class="realm-landscape" aria-hidden="true">
+    <source media="(max-width: 700px)" srcset="assets/images/web/celestial-realm-mobile.webp">
+    <img src="assets/images/web/celestial-realm.webp" width="1585" height="992" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="realm-hero">
+    <h1 class="hero-title"><span class="realm-sr-only">The </span>DEMAHS</h1>
+    <div class="realm-ornament" aria-hidden="true">✧</div>
+    <p class="realm-motto">Discover <span aria-hidden="true">·</span> Imagine <span aria-hidden="true">·</span> Grow</p>
+    <p class="realm-description">A realm of stories, ideas and wonder,<br>for all who seek more.</p>
+    <a class="realm-primary" href="library.html">Explore Our Worlds <span class="realm-arrow" aria-hidden="true">→</span></a>
+    <a class="realm-scroll" href="#worlds" aria-label="Discover the library and its worlds">↓</a>
+  </div>
+  <nav class="realm-worlds" id="worlds" aria-label="Explore the work">
+    <a class="realm-world-card" href="library.html#library-title">
+      <span class="realm-card-art" aria-hidden="true"><img src="assets/images/web/card-library.webp" srcset="assets/images/web/card-library-small.webp 480w, assets/images/web/card-library.webp 960w" sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 700px) 506px, (max-width: 960px) calc(50vw - 35px), (max-width: 1680px) 24vw, 372px" width="768" height="512" alt="" loading="lazy" decoding="async"></span>
+      <h2>The Library</h2><p>Select a chapter to begin reading</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#foundations">
+      <span class="realm-card-art" aria-hidden="true"><img src="assets/images/web/card-foundations.webp" srcset="assets/images/web/card-foundations-small.webp 480w, assets/images/web/card-foundations.webp 960w" sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 700px) 506px, (max-width: 960px) calc(50vw - 35px), (max-width: 1680px) 24vw, 372px" width="768" height="512" alt="" loading="lazy" decoding="async"></span>
+      <h2>Foundations</h2><p>What Is</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#the-person">
+      <span class="realm-card-art" aria-hidden="true"><img src="assets/images/web/card-person.webp" srcset="assets/images/web/card-person-small.webp 480w, assets/images/web/card-person.webp 960w" sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 700px) 506px, (max-width: 960px) calc(50vw - 35px), (max-width: 1680px) 24vw, 372px" width="768" height="512" alt="" loading="lazy" decoding="async"></span>
+      <h2>The Person</h2><p>What We Are</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#knowledge">
+      <span class="realm-card-art" aria-hidden="true"><img class="realm-card-portrait" src="assets/images/web/card-knowledge.webp" srcset="assets/images/web/card-knowledge-small.webp 480w, assets/images/web/card-knowledge.webp 960w" sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 700px) 506px, (max-width: 960px) calc(50vw - 35px), (max-width: 1680px) 24vw, 372px" width="960" height="640" alt="" loading="lazy" decoding="async"></span>
+      <h2>Knowledge</h2><p>How We Encounter What Is</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#expression">
+      <span class="realm-card-art" aria-hidden="true"><img src="assets/images/panoramas/the-pen.webp" width="1536" height="320" alt="" loading="lazy" decoding="async"></span>
+      <h2>Expression</h2><p>How the Person Externalises the Inner World</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#character">
+      <span class="realm-card-art" aria-hidden="true"><img class="realm-card-portrait" src="assets/images/web/card-character.webp" srcset="assets/images/web/card-character-small.webp 480w, assets/images/web/card-character.webp 960w" sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 700px) 506px, (max-width: 960px) calc(50vw - 35px), (max-width: 1680px) 24vw, 372px" width="960" height="640" alt="" loading="lazy" decoding="async"></span>
+      <h2>Character</h2><p>What We Become Through Action</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#power-order">
+      <span class="realm-card-art" aria-hidden="true"><img src="assets/images/panoramas/hierarchy.webp" width="1536" height="320" alt="" loading="lazy" decoding="async"></span>
+      <h2>Power &amp; Order</h2><p>How Things Relate</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="realm-world-card" href="library.html#destiny">
+      <span class="realm-card-art" aria-hidden="true"><img src="assets/images/web/card-destiny.webp" srcset="assets/images/web/card-destiny-small.webp 480w, assets/images/web/card-destiny.webp 960w" sizes="(max-width: 550px) calc(100vw - 44px), (max-width: 700px) 506px, (max-width: 960px) calc(50vw - 35px), (max-width: 1680px) 24vw, 372px" width="768" height="512" alt="" loading="lazy" decoding="async"></span>
+      <h2>Destiny</h2><p>Where Things Go</p><span class="realm-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+</section>
+
+<section class="legacy-welcome" id="about" aria-label="About The DEMAHS">
+  <div class="hero-ornament">&#10022; &#10022; &#10022;</div>
+  <p class="hero-eyebrow">Welcome to</p>
+  <div class="hero-divider"></div>
+
+  <div class="acronym">
+    <div class="acr-letter" style="--delay:0.05s">D<span class="acr-word">Discovery</span></div>
+    <div class="acr-arrow" style="--delay:0.15s"><span class="acr-arrow-spacer">&nbsp;</span><span class="acr-arrow-glyph">&rarr;</span></div>
+    <div class="acr-letter" style="--delay:0.25s">E<span class="acr-word">Expression</span></div>
+    <div class="acr-arrow" style="--delay:0.35s"><span class="acr-arrow-spacer">&nbsp;</span><span class="acr-arrow-glyph">&rarr;</span></div>
+    <div class="acr-letter" style="--delay:0.45s">M<span class="acr-word">Media</span></div>
+    <div class="acr-arrow" style="--delay:0.55s"><span class="acr-arrow-spacer">&nbsp;</span><span class="acr-arrow-glyph">&rarr;</span></div>
+    <div class="acr-letter" style="--delay:0.65s">A<span class="acr-word">Artistry</span></div>
+    <div class="acr-arrow" style="--delay:0.75s"><span class="acr-arrow-spacer">&nbsp;</span><span class="acr-arrow-glyph">&rarr;</span></div>
+    <div class="acr-letter" style="--delay:0.85s">H<span class="acr-word">Heightened</span></div>
+    <div class="acr-arrow" style="--delay:0.95s" aria-hidden="true"><span class="acr-arrow-glyph">&rarr;</span></div>
+    <div class="acr-letter acr-self" style="--delay:1.05s">S<span class="acr-word">Self</span></div>
+  </div>
+
+  <p class="hero-tagline">[Placeholder — one or two sentences that invite a first-time reader in: what this work is, and why it's worth their time.]</p>
+  <p class="hero-author">EARNLIGHT</p>
+
+  <div class="hero-cta">
+    <a href="library.html" class="cta-btn">Discover <span class="arrow">&rarr;</span></a>
+  </div>
+
+  <div class="scroll-cue">&#8595;</div>
+</section>
+
+<section class="about">
+  <p class="about-label">About This Work</p>
+  <p>[Placeholder — a short paragraph introducing the DEMAHS as a body of work: what it explores, how it's organized, who it's for.]</p>
+  <p>[Placeholder — a second paragraph, more personal in tone: why this was written, what the reader can expect from spending time here.]</p>
+  <span class="placeholder-note">Replace this section's copy before publishing</span>
+</section>
+
+</main>
+
+<footer>
+  <p>The DEMAHS &nbsp;&middot;&nbsp; EARNLIGHT &nbsp;&middot;&nbsp; All rights reserved</p>
+  <p class="visit-counter" id="visit-counter" hidden>&#10022;&nbsp; <span id="visit-count"></span> visits &nbsp;&#10022;</p>
+</footer>
+
+<script>
+// ── COSMIC ATMOSPHERE — twinkling starfield (see .cosmic-bg in <style>) ──
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Twinkling starfield with occasional shooting stars
+  const canvas = document.getElementById('starfield');
+  if (canvas?.closest('.cosmic-bg')?.checkVisibility?.() === false) return;
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr, stars, shootingStar = null;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.width = window.innerWidth * dpr;
+    h = canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    // Positions are stored as fractions of the viewport, not pixels, and the
+    // star field itself is only ever generated once -- so a resize (including
+    // the spurious ones mobile browsers fire mid-bounce when overscrolling
+    // past the top/bottom, or when the address bar shows/hides) rescales the
+    // existing stars instead of reshuffling them into new random positions.
+    if (!stars) {
+      const count = Math.round((window.innerWidth * window.innerHeight) / 8000);
+      stars = Array.from({ length: count }, () => ({
+        xFrac: Math.random(),
+        yFrac: Math.random(),
+        r: (Math.random() * 1.2 + 0.3) * dpr,
+        base: Math.random() * 0.5 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.6 + 0.2,
+      }));
+    }
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      const a = reduceMotion ? s.base : s.base + Math.sin(t / 1000 * s.speed + s.phase) * 0.3;
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.fillStyle = '#f5dd8c';
+      ctx.beginPath();
+      ctx.arc(s.xFrac * w, s.yFrac * h, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!reduceMotion) {
+      if (!shootingStar && Math.random() < 0.0075) {
+        shootingStar = {
+          x: Math.random() * w * 0.6,
+          y: Math.random() * h * 0.3,
+          vx: (Math.random() * 6 + 6) * dpr,
+          vy: (Math.random() * 3 + 2) * dpr,
+          life: 0,
+        };
+      }
+      if (shootingStar) {
+        const s = shootingStar;
+        s.x += s.vx; s.y += s.vy; s.life++;
+        ctx.globalAlpha = Math.max(0, 1 - s.life / 40);
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 4, s.y - s.vy * 4);
+        grad.addColorStop(0, 'rgba(245,221,140,0.9)');
+        grad.addColorStop(1, 'rgba(245,221,140,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.vx * 4, s.y - s.vy * 4);
+        ctx.stroke();
+        if (s.life > 40 || s.x > w || s.y > h) shootingStar = null;
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+})();
+
+// ── SCROLL REVEAL — below-the-fold content (the About section, footer)
+// fades up into view as the reader scrolls to it, the same reveal used
+// throughout the site (see introduction.html's .manuscript p). ──
+(function () {
+  const targets = document.querySelectorAll('.about-label, .about p, .about .placeholder-note, footer');
+  if (!('IntersectionObserver' in window) || !targets.length) {
+    targets.forEach(t => t.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  targets.forEach(t => io.observe(t));
+})();
+
+// ── SITE VISIT COUNTER — a free, no-signup hit-counter API (abacus by
+// Jason Cameron) tracks and returns a running total; this is a static
+// site with no backend of its own to do that itself. Stays hidden if the
+// service is unreachable or slow, rather than ever showing a broken or
+// blank count. ──
+(function () {
+  const wrap  = document.getElementById('visit-counter');
+  const countEl = document.getElementById('visit-count');
+  if (!wrap || !countEl) return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  fetch('https://abacus.jasoncameron.dev/hit/demahs.com/homepage', { signal: controller.signal })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      if (typeof data.value !== 'number') return Promise.reject();
+      countEl.textContent = data.value.toLocaleString();
+      wrap.hidden = false;
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timeout));
+})();
+</script>
+</body>
+</html>

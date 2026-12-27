@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101f14">
+  <meta name="description" content="Gather words and passages from The DEMAHS into Your Light, your personal anthology.">
+  <title>Your Light — The DEMAHS</title>
+  <link rel="canonical" href="https://www.demahs.com/your-light.html">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="assets/styles/realm.css">
+  <link rel="stylesheet" href="assets/styles/your-light-notebook.css">
+  <script src="assets/scripts/appearance.js" defer></script>
+  <script src="assets/scripts/realm.js" defer></script>
+  <script type="module">
+    import('./assets/scripts/your-light-notebook.js').catch(() => {
+      document.getElementById('light-status').textContent = 'Your saved pages couldn’t load. Reload this page to try again.';
+    });
+  </script>
+</head>
+<body class="realm-page realm-light">
+  <div id="realm-navigation"></div>
+  <main id="main-content" tabindex="-1">
+    <header class="light-title">
+      <a href="library.html">← Library</a>
+      <div>
+        <h1>Your Light</h1>
+        <p>Your personal anthology</p>
+      </div>
+      <div class="book-tools">
+        <button type="button" id="new-note" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1ZM14 6l4 4M13 21h8"/></svg>
+          Write a note
+        </button>
+        <a id="history-link" href="#light-history" hidden>History ↓</a>
+        <details id="share-book" hidden>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 12H4v9h16v-9h-2"/></svg>
+            Share
+          </summary>
+          <div class="share-options">
+            <button type="button" id="save-book">Save book</button>
+            <button type="button" id="email-book">Email book</button>
+          </div>
+        </details>
+      </div>
+    </header>
+    <noscript>Enable JavaScript to collect words and passages in this browser.</noscript>
+    <div class="light-book">
+      <section class="light-page" aria-label="Selected entry" tabindex="-1">
+        <div id="blank-page">
+          <p class="light-flourish" aria-hidden="true">✧</p>
+          <h2>Begin your book</h2>
+          <p>Highlight a passage in any chapter or write a note to start your history.</p>
+          <a class="realm-primary" href="library.html#main-content">Browse chapters <span aria-hidden="true">→</span></a>
+        </div>
+        <div id="passage-pages"></div>
+      </section>
+      <section class="light-index" id="light-history" aria-labelledby="history-title" tabindex="-1">
+        <div id="frontispiece">
+          <img src="assets/images/book-of-light.svg" alt="" width="320" height="252">
+        </div>
+        <div id="organiser" hidden>
+          <h2 id="history-title">History</h2>
+          <label class="realm-sr-only" for="history-search">Search history</label>
+          <input id="history-search" type="search" placeholder="Search passages, notes or chapters" autocomplete="off">
+          <div class="light-views" role="group" aria-label="Filter history">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="highlights" aria-pressed="false">Highlights</button>
+            <button type="button" data-filter="notes" aria-pressed="false">Notes</button>
+            <button type="button" data-filter="book" aria-pressed="false">My book</button>
+          </div>
+          <p id="list-help" role="status"></p>
+          <ol id="light-list"></ol>
+        </div>
+      </section>
+    </div>
+    <section id="light-print" aria-hidden="true"></section>
+    <p id="light-status" role="status"></p>
+    <p class="light-privacy">Saved in this browser on this device. Clearing site data will erase your book.</p>
+    <dialog id="light-editor" aria-labelledby="editor-title">
+      <form>
+        <h2 id="editor-title">Write a note</h2>
+        <p id="note-context"></p>
+        <div id="note-title-field" hidden>
+          <label for="light-note-title">Title <span>(optional)</span></label>
+          <input id="light-note-title" type="text" maxlength="120">
+        </div>
+        <label for="light-note">Your note</label>
+        <textarea id="light-note" rows="5" required autofocus></textarea>
+        <p role="alert"></p>
+        <div>
+          <button type="button" id="delete-note" hidden>Delete note</button>
+          <button type="button" id="cancel-note">Cancel</button>
+          <button type="submit">Save note</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="book-email" aria-labelledby="book-email-title">
+      <h2 id="book-email-title">Email book</h2>
+      <p id="email-instructions"></p>
+      <div class="email-actions">
+        <button type="button" id="save-email-attachment" hidden>Download attachment</button>
+        <a id="email-draft" class="realm-primary">Open email draft</a>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
+      <p id="email-status" role="status"></p>
+    </dialog>
+  </main>
+</body>
+</html>

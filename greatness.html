@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="dark">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="assets/reader-catalog.json" as="fetch" crossorigin>
+<!-- Shared realm presentation; content and original reader scripts remain below. -->
+<script src="assets/scripts/immersive-reader-bootstrap.js" defer></script>
+<script src="assets/scripts/appearance.js" defer></script>
+<link rel="preload" href="assets/images/panoramas/greatness.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#101f14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Greatness</title>
+<meta name="description" content="INPUT">
+
+<!-- Open Graph -->
+<meta property="og:type" content="book">
+<meta property="og:title" content="Greatness">
+<meta property="og:description" content="INPUT">
+<meta property="og:url" content="https://www.demahs.com/greatness.html">
+<meta property="og:image" content="https://www.demahs.com/android-chrome-512x512.png">
+<meta property="og:site_name" content="The DEMAHS — EARNLIGHT">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Greatness">
+<meta name="twitter:description" content="INPUT">
+<meta name="twitter:image" content="https://www.demahs.com/android-chrome-512x512.png">
+
+<link rel="stylesheet" href="assets/styles/chapter-base.css">
+
+<link rel="stylesheet" href="assets/styles/realm.css">
+<script src="assets/scripts/realm.js" defer></script>
+<link rel="stylesheet" href="assets/styles/immersive-reader.css">
+<script src="assets/scripts/immersive-reader.js" defer></script>
+<link rel="stylesheet" href="assets/styles/framed-capitals.css">
+</head>
+<body class="realm-page realm-reader" data-cover="greatness">
+<div id="realm-navigation"><noscript><nav class="realm-noscript" aria-label="Main navigation"><a href="index.html">DEMAHS</a><a href="library.html">Library</a><a href="introduction.html">Introduction</a></nav></noscript></div>
+<main class="realm-reading-main" id="main-content" tabindex="-1">
+<h1 class="realm-sr-only">Greatness</h1>
+
+
+<div class="cosmic-bg" aria-hidden="true">
+  <div class="nebula-blob n1"></div>
+  <div class="nebula-blob n2"></div>
+  <div class="nebula-blob n3"></div>
+  <canvas id="starfield"></canvas>
+</div>
+
+<!-- Persistent thin reading-progress line at the very top of the viewport -->
+<div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<!-- Fixed top-left library link -->
+<a href="library.html" id="home-btn" data-tip="Back to library">← Library</a>
+
+<div id="definition-bubble">
+  <div id="def-word"></div>
+  <div id="def-type"></div>
+  <div id="def-text"></div>
+  <div id="def-loading">Looking up…</div>
+</div>
+
+<div id="share-toast">Page text copied to clipboard</div>
+<div id="hl-action">
+  <button type="button" id="hl-btn-highlight" data-tip="Highlight selected text">✦ Highlight</button>
+  <button type="button" id="hl-btn-share" data-tip="Share selected text">↑ Share</button>
+  <button type="button" id="hl-btn-copy" data-tip="Copy selected text">Copy</button>
+</div>
+
+<!-- Fullscreen pop-up bars -->
+<div id="fs-topbar">
+  <button id="exit-fullscreen-btn" class="fs-chip" data-tip="Exit fullscreen">✕ Exit</button>
+</div>
+<div id="fs-navbar">
+  <button id="fs-prev" class="fs-chip" data-tip="Previous page">← Prev</button>
+  <span id="fs-indicator">Cover</span>
+  <button id="fs-next" class="fs-chip" data-tip="Next page">Next →</button>
+</div>
+
+<div id="book-container">
+  <div id="book-scene">
+    <div id="book">
+
+      <!-- Bookmark ribbon lives INSIDE #book so it stays on the e-reader in normal and fullscreen modes -->
+      <div id="bookmark-ribbon" role="button" tabindex="0" aria-label="Go to bookmarked page" data-tip="Tap: navigate/bookmark · Double-tap: toggle bookmark here · Long-press: menu">
+        <span class="bm-tick">✦</span>
+        <span class="bm-num" id="bm-num"></span>
+      </div>
+
+      <!-- Bookmark panel — tabbed: Bookmarks / Highlights -->
+      <div id="bookmark-menu">
+        <div class="bm-panel-head">
+          <span class="bm-panel-title">✦ My Reader</span>
+          <button class="bm-panel-close" id="bm-panel-close" aria-label="Close">✕</button>
+        </div>
+        <div class="bm-tabs">
+          <button class="bm-tab active" id="bm-tab-bookmarks">Bookmarks</button>
+          <button class="bm-tab" id="bm-tab-highlights">Highlights</button>
+        </div>
+        <button class="bm-add-btn" id="bm-add-btn">🔖 Bookmark this page</button>
+        <div class="bm-list" id="bm-list"></div>
+        <div class="bm-hl-list" id="bm-hl-list" style="display:none;"></div>
+      </div>
+
+      <!-- PAGE 0: COVER -->
+      <div class="page page-cover active" data-page="0">
+        <div class="cover-border"></div>
+        <div class="cover-content">
+          <div class="cover-ornament">✦ ✦ ✦</div>
+          <div class="cover-title">Greatness</div>
+          <div class="cover-divider"></div>
+          <div class="cover-author">By EARNLIGHT</div>
+          <div class="cover-summary" hidden>
+            <p>INPUT</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PAGE BAR — connected to book bottom, visible on every page including cover ── -->
+  <div id="page-bar">
+    <button class="page-nav-btn page-prev-btn" id="bar-prev" aria-label="Previous page" data-tip="Previous page">← Prev</button>
+    <span class="page-number" id="bar-page-num" data-tip="Tap to jump to any page">Cover</span>
+    <button class="page-nav-btn page-next-btn" id="bar-next" aria-label="Next page" data-tip="Next page">Next →</button>
+  </div>
+
+  <!-- Fullscreen button — on the e-reader, top-right corner -->
+  <button id="fullscreen-btn" aria-label="Enter fullscreen" data-tip="Enter fullscreen · double-tap page to toggle">⛶</button>
+</div>
+
+
+<!-- Go-to-page button (replaces old bookmark indicator) -->
+<div id="goto-page-row">
+  <button id="goto-page-btn" type="button" data-tip="Jump to any page">Go to Page</button>
+</div>
+
+
+<!-- Search bar with clear button -->
+<div id="search-bar">
+  <label for="search-input">Find</label>
+  <input type="text" id="search-input" placeholder="Search text in the book…">
+  <button id="search-btn" data-tip="Search the book">Search</button>
+  <button id="search-clear" aria-label="Clear search" data-tip="Clear search">✕</button>
+  <button id="recent-btn" aria-label="Previous searches" data-tip="Recent searches">▾</button>
+  <span id="search-result"></span>
+  <div id="recent-menu"></div>
+</div>
+<div id="search-nav">
+  <button id="search-prev-btn" data-tip="Previous match">← Prev</button>
+  <span id="search-count"></span>
+  <button id="search-next-btn" data-tip="Next match">Next →</button>
+</div>
+
+<!-- Reading time · page progress · font-size controls -->
+<div id="reader-toolbar">
+  <div class="rt-item" data-tip="Estimated reading time for the whole book">
+    <span class="rt-icon">◷</span><span id="reading-time-text">— min read</span>
+  </div>
+  <div class="rt-progress-wrap" data-tip="Your progress through the book">
+    <div class="rt-track"><div class="rt-fill" id="rt-fill"></div></div>
+    <span class="rt-progress-text" id="rt-progress-text">0%</span>
+  </div>
+  <div class="rt-font-controls" role="group" aria-label="Text size">
+    <button type="button" id="font-dec-btn" aria-label="Decrease text size" data-tip="Smaller text">A−</button>
+    <span id="font-size-pct">100%</span>
+    <button type="button" id="font-inc-btn" aria-label="Increase text size" data-tip="Larger text">A+</button>
+  </div>
+</div>
+
+<section id="comment-section">
+  <div class="comment-heading">Leave a Comment or Question</div>
+  <form id="comment-form" action="https://formspree.io/f/xgoqaaqn" method="POST">
+    <div class="form-row">
+      <label for="c-name">Your Name *</label>
+      <input type="text" id="c-name" name="name" required placeholder="How shall I address you?">
+    </div>
+    <div class="form-row">
+      <label for="c-email">Your Email <span style="opacity:0.5">(optional)</span></label>
+      <input type="email" id="c-email" name="email" placeholder="If you'd like a reply">
+    </div>
+    <div class="form-row">
+      <label for="c-message">Comment or Question *</label>
+      <textarea id="c-message" name="message" required placeholder="Write your thoughts here…"></textarea>
+      <div class="hint-drag">Tip: highlight a passage in the book and drag it here.</div>
+    </div>
+    <input type="hidden" name="page" value="Greatness">
+    <input type="hidden" id="public-value" name="make_public" value="No">
+    <div class="public-row">
+      <label class="toggle-wrap">
+        <input type="checkbox" id="public-toggle">
+        <span class="toggle-slider"></span>
+      </label>
+      <div class="public-label">
+        Make this public
+        <span>I consent to this being shared publicly, if approved</span>
+      </div>
+    </div>
+    <button type="submit" id="submit-btn">Send ✦</button>
+    <div id="form-message"></div>
+  </form>
+</section>
+
+<!-- Next chapter — closing call-to-action -->
+<div id="next-chapter-row">
+  <a href="hierarchy.html" id="next-chapter-btn" data-tip="Continue to Hierarchy">
+    <span class="ncb-text">
+      <span class="ncb-label">Next Chapter</span>
+      <span class="ncb-title">Hierarchy</span>
+    </span>
+    <span class="ncb-arrow">→</span>
+  </a>
+</div>
+
+<div id="comments-display"></div>
+
+<!-- ══════════════════════════════════════════
+  LATEST ADDITIONS — edit the entries array in the JS below to add items for this page.
+  Each entry: { title, note, page, date }
+    title  — headline text (required)
+    note   — short italic description (optional)
+    page   — page number in this e-reader (0 = cover, 1 = first page, etc.)
+    date   — display date string, e.g. 'June 2025' (optional)
+══════════════════════════════════════════ -->
+<section id="latest-additions" style="display:none">
+  <div class="la-section-title">Latest Additions</div>
+  <div id="la-list"></div>
+</section>
+
+<!-- ── FIRST-VISIT FEATURE GUIDE — must be before the script so getElementById finds it ── -->
+<div id="intro-overlay">
+  <div id="intro-panel">
+    <div class="intro-ornament">✦ ✦ ✦</div>
+    <div class="intro-title">Greatness</div>
+    <div class="intro-divider"></div>
+    <div class="intro-sub">A guide to your reading experience</div>
+    <div class="intro-grid">
+      <div class="intro-feat"><div class="intro-feat-icon">← →</div><div class="intro-feat-name">Navigate</div><div class="intro-feat-desc">Swipe left or right on the page, or tap Prev / Next in the bar below the reader</div></div>
+      <div class="intro-feat"><div class="intro-feat-icon">⛶</div><div class="intro-feat-name">Fullscreen</div><div class="intro-feat-desc">Double-tap anywhere on the page, or press the button in the top-right corner of the reader</div></div>
+      <div class="intro-feat"><div class="intro-feat-icon">🔖</div><div class="intro-feat-name">Bookmarks &amp; Highlights</div><div class="intro-feat-desc">Long-press the gold ribbon to open a panel with two tabs — Bookmarks and Highlights — so you can switch between them</div></div>
+      <div class="intro-feat"><div class="intro-feat-icon">Find</div><div class="intro-feat-name">Search</div><div class="intro-feat-desc">Use the search bar above the reader to find any word or phrase across all pages</div></div>
+      <div class="intro-feat"><div class="intro-feat-icon">✦</div><div class="intro-feat-name">Highlight &amp; Copy</div><div class="intro-feat-desc">Select any passage — Highlight to save it, Copy to clipboard, or Share with others. Highlights appear in the bookmark panel</div></div>
+      <div class="intro-feat"><div class="intro-feat-icon">⇥</div><div class="intro-feat-name">Go to Page</div><div class="intro-feat-desc">Tap the page number in the reader bar, or use the Go to Page button below the reader</div></div>
+    </div>
+    <button id="intro-dismiss">Begin Reading &ensp;✦</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// AUTO PAGINATOR — paste your chapter text below; pages are created automatically.
+// Leave CHAPTER_TEXT empty to use manual page divs instead.
+// ══════════════════════════════════════════
+(function () {
+  // ── Edit these values for each chapter ────────────────────────────────────
+  const PAGE_HEADER   = 'Greatness';  // shown at the top of every page
+  const CHAPTER_TITLE = 'Chapter One';        // shown only on the first content page
+  const CHAPTER_TEXT  = `
+This is the opening of your first chapter. Replace this placeholder text with your own writing.
+
+You may write as much or as little as you like on each page.
+
+Continue your story here, adding as many paragraphs as the page will hold comfortably.
+
+The story continues on this page.
+
+Use this space to develop your ideas.
+  `;  // ← paste your full chapter text here between the backticks
+  // ─────────────────────────────────────────────────────────────────────────
+
+  window.chapterSource = {PAGE_HEADER, CHAPTER_TITLE, CHAPTER_TEXT};
+})();
+
+// ══════════════════════════════════════════
+// COMMENT FORM
+// ══════════════════════════════════════════
+document.getElementById('public-toggle').addEventListener('change', function () {
+  document.getElementById('public-value').value = this.checked ? 'Yes' : 'No';
+});
+(function () {
+  const form = document.getElementById('comment-form');
+  const msg  = document.getElementById('form-message');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+
+    // ── Client-side limit: max 2 submissions per 24 hours per browser ──
+    const RL_KEY = 'noegenesis-form-submits-greatness';
+    const MAX = 2, WINDOW_MS = 24 * 3600 * 1000;
+    let rl;
+    try { rl = JSON.parse(localStorage.getItem(RL_KEY)) || { count: 0, resetAt: 0 }; } catch { rl = { count: 0, resetAt: 0 }; }
+    if (Date.now() > rl.resetAt) { rl.count = 0; rl.resetAt = Date.now() + WINDOW_MS; }
+    if (rl.count >= MAX) {
+      msg.textContent = 'You have reached the daily message limit. Please try again tomorrow, or email earnlight@mynoegenesis.com directly.';
+      return;
+    }
+
+    btn.textContent = 'Sending\u2026'; btn.disabled = true;
+    try {
+      const res  = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        rl.count++;
+        localStorage.setItem(RL_KEY, JSON.stringify(rl));
+        msg.textContent = 'Your message has been received. Thank you.';
+        form.reset(); document.getElementById('public-value').value = 'No';
+        if (rl.count >= MAX) msg.textContent += ' (You have reached today\u2019s message limit.)';
+      } else if (res.status === 429 || /limit|quota|exceed/i.test(JSON.stringify(data))) {
+        msg.textContent = 'The submission limit for this form has been reached. Please email earnlight@mynoegenesis.com directly.';
+      } else {
+        msg.textContent = 'Something went wrong. Please try again or email directly.';
+      }
+    } catch { msg.textContent = 'Could not send. Please check your connection.'; }
+    btn.textContent = 'Send \u2736'; btn.disabled = false;
+  });
+})();
+
+// ══════════════════════════════════════════
+// APPROVED PUBLIC COMMENTS
+// ══════════════════════════════════════════
+document.addEventListener('demahs:discussion', function () {
+  const wrap = document.getElementById('comments-display');
+  if (!wrap) return;
+  fetch('comments.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      if (!Array.isArray(list) || !list.length) return;
+      const title = document.createElement('div');
+      title.className = 'comments-title'; title.textContent = 'Shared Reflections';
+      wrap.appendChild(title);
+      list.forEach(c => {
+        const card = document.createElement('div'); card.className = 'comment-card';
+        const nm  = document.createElement('div'); nm.className = 'cc-name'; nm.textContent = c.name || 'Anonymous';
+        const ms  = document.createElement('div'); ms.className = 'cc-msg';  ms.textContent = c.message || '';
+        card.appendChild(nm); card.appendChild(ms); wrap.appendChild(card);
+      });
+    }).catch(() => {});
+}, {once:true});
+
+// ══════════════════════════════════════════
+// LATEST ADDITIONS — paginated blog-style feed, 7 entries per page
+// ══════════════════════════════════════════
+(function () {
+  // ── Edit this array to populate the section ──────────────────────────────
+  const entries = [
+    // { title: 'Chapter IV added', note: 'The fourth chapter is now live.', page: 1, date: 'June 2025' },
+    // { title: 'Opening revised',  note: 'Clarified the opening passage.',  page: 1, date: 'May 2025'  },
+    // Leave empty → section stays hidden.
+  ];
+  // ─────────────────────────────────────────────────────────────────────────
+
+  const PER_PAGE   = 7;
+  const section    = document.getElementById('latest-additions');
+  const list       = document.getElementById('la-list');
+  if (!section || !list || !entries.length) return;
+  section.style.display = '';
+
+  let currentPage      = 0;
+  const totalPages     = Math.ceil(entries.length / PER_PAGE);
+
+  function renderPage(page) {
+    list.innerHTML = '';
+    const slice = entries.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+
+    slice.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'la-card';
+
+      // Top meta row: date on left, page badge on right
+      const meta  = document.createElement('div'); meta.className = 'la-card-meta';
+      if (item.date) {
+        const date = document.createElement('div'); date.className = 'la-date'; date.textContent = item.date;
+        meta.appendChild(date);
+      }
+      const badge = document.createElement('div'); badge.className = 'la-badge';
+      badge.textContent = item.page === 0 ? 'Cover' : 'P.\u2009' + item.page;
+      meta.appendChild(badge);
+      card.appendChild(meta);
+
+      // Title
+      const ttl = document.createElement('div'); ttl.className = 'la-title'; ttl.textContent = item.title;
+      card.appendChild(ttl);
+
+      // Optional description
+      if (item.note) {
+        const note = document.createElement('div'); note.className = 'la-note'; note.textContent = item.note;
+        card.appendChild(note);
+      }
+
+      card.addEventListener('click', () => {
+        const pg = typeof item.page === 'number' ? item.page : 1;
+        if (window.DemahsReader) { location.href = '?page=' + pg; return; }
+        ReaderState.goTo(pg, pg > ReaderState.getCurrent() ? 'next' : 'prev');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      list.appendChild(card);
+    });
+
+    // Pagination controls
+    if (totalPages > 1) {
+      const nav  = document.createElement('div'); nav.className = 'la-pagination';
+
+      const prev = document.createElement('button'); prev.className = 'la-page-btn';
+      prev.textContent = '← Newer'; prev.disabled = page === 0;
+      prev.addEventListener('click', () => {
+        currentPage--; renderPage(currentPage);
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      const info = document.createElement('span'); info.className = 'la-page-info';
+      info.textContent = 'Page ' + (page + 1) + ' of ' + totalPages;
+
+      const next = document.createElement('button'); next.className = 'la-page-btn';
+      next.textContent = 'Older →'; next.disabled = page === totalPages - 1;
+      next.addEventListener('click', () => {
+        currentPage++; renderPage(currentPage);
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      nav.appendChild(prev); nav.appendChild(info); nav.appendChild(next);
+      list.appendChild(nav);
+    }
+  }
+
+  renderPage(0);
+})();
+
+// ══════════════════════════════════════════
+// TOOLTIP SYSTEM — floating hover box for all data-tip elements
+// ══════════════════════════════════════════
+(function () {
+  const tip = document.createElement('div');
+  tip.id = 'ui-tooltip';
+  document.body.appendChild(tip);
+
+  let current   = null;
+  let showTimer = null;
+  let mx = 0, my = 0;   // last known mouse position
+
+  function position() {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = mx + 14;
+    let top  = my - th - 10;
+    if (left + tw > window.innerWidth  - 8) left = mx - tw - 14;
+    if (top < 8)                            top  = my + 20;
+    tip.style.left = left + 'px';
+    tip.style.top  = top  + 'px';
+  }
+
+  function cancelShow() {
+    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    tip.style.display = 'none';
+    current = null;
+  }
+
+  // Always track the cursor, even before any tooltip is active
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (current && tip.style.display !== 'none') position();
+  });
+
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('[data-tip]');
+    if (el === current) return;
+    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    tip.style.display = 'none';
+    if (!el) { current = null; return; }
+    current = el;
+    showTimer = setTimeout(() => {
+      tip.textContent = el.dataset.tip;
+      tip.style.display = 'block';
+      position();   // place at current cursor immediately, no movement required
+    }, 500);
+  });
+
+  document.addEventListener('mouseout', e => {
+    if (!e.relatedTarget || !e.relatedTarget.closest('[data-tip]')) cancelShow();
+  });
+
+  ['scroll', 'touchstart'].forEach(ev =>
+    document.addEventListener(ev, cancelShow, { passive: true })
+  );
+})();
+</script>
+<script>
+  // Comment section and next-chapter button fade up as the reader scrolls
+  // to them, matching the reveal used throughout the site.
+  (function () {
+    const targets = document.querySelectorAll('#comment-section, #next-chapter-row');
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(t => t.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(t => io.observe(t));
+  })();
+</script>
+<script>
+// -- COSMIC ATMOSPHERE -- twinkling starfield with occasional shooting stars (see .cosmic-bg in <style>) --
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.chapterSource) return;
+  const canvas = document.getElementById('starfield');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr, stars, shootingStar = null;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.width = window.innerWidth * dpr;
+    h = canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    // Positions are stored as fractions of the viewport, not pixels, and the
+    // star field itself is only ever generated once -- so a resize (including
+    // the spurious ones mobile browsers fire mid-bounce when overscrolling
+    // past the top/bottom, or when the address bar shows/hides) rescales the
+    // existing stars instead of reshuffling them into new random positions.
+    if (!stars) {
+      const count = Math.round((window.innerWidth * window.innerHeight) / 8000);
+      stars = Array.from({ length: count }, () => ({
+        xFrac: Math.random(),
+        yFrac: Math.random(),
+        r: (Math.random() * 1.2 + 0.3) * dpr,
+        base: Math.random() * 0.5 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.6 + 0.2,
+      }));
+    }
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      const a = reduceMotion ? s.base : s.base + Math.sin(t / 1000 * s.speed + s.phase) * 0.3;
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.fillStyle = '#f5dd8c';
+      ctx.beginPath();
+      ctx.arc(s.xFrac * w, s.yFrac * h, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!reduceMotion) {
+      if (!shootingStar && Math.random() < 0.0075) {
+        shootingStar = {
+          x: Math.random() * w * 0.6,
+          y: Math.random() * h * 0.3,
+          vx: (Math.random() * 6 + 6) * dpr,
+          vy: (Math.random() * 3 + 2) * dpr,
+          life: 0,
+        };
+      }
+      if (shootingStar) {
+        const s = shootingStar;
+        s.x += s.vx; s.y += s.vy; s.life++;
+        ctx.globalAlpha = Math.max(0, 1 - s.life / 40);
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 4, s.y - s.vy * 4);
+        grad.addColorStop(0, 'rgba(245,221,140,0.9)');
+        grad.addColorStop(1, 'rgba(245,221,140,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.vx * 4, s.y - s.vy * 4);
+        ctx.stroke();
+        if (s.life > 40 || s.x > w || s.y > h) shootingStar = null;
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+})();
+</script>
+</main>
+</body>
+</html>

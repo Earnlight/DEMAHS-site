@@ -1,0 +1,66 @@
+# Immersive reader
+
+All 33 chapters use the immersive reader. Each chapter opens with a 1536 × 320 WebP in `assets/images/panoramas/` named for its catalogue slug. Empty chapters and unchanged sample manuscripts display an availability notice until chapter text is supplied. The library and the reader’s chapter drawer display the existing topic-led covers as illustrated shelves; all original chapter links and collection order remain intact. The catalogue contains metadata for the existing 33 chapters so navigation and collection search retain the original library order and routes.
+
+The implementation uses the existing static GitHub Pages deployment, artwork and local fonts. Original chapter nodes move into the new interface; chapter text is not duplicated into a runtime dataset. Each chapter keeps its own author text. Shared page construction and base styles live in `immersive-reader-bootstrap.js` and `chapter-base.css`. Only the fallback reader needs `legacy-controls.js` and `reader.js`.
+
+Shared assets are `assets/scripts/immersive-reader-bootstrap.js`, `assets/scripts/immersive-reader.js`, `assets/styles/immersive-reader.css` and `assets/reader-catalog.json`. The library enhancement lives in `assets/styles/library-shelf.css` and `assets/scripts/library-shelf.js`. The bootstrap measures legacy pages only for old links, reading records and fallback mode. New notes, highlights, bookmarks, appearance and position records use `demahs.reader.*.v1` local storage keys; legacy bookmarks and highlights are imported without deleting their original records. The reader exposes `window.DemahsReader` and reading-position events for a future narration integration, without generating audio or simulated timings.
+
+CSS columns divide the original selectable text into viewport-sized pages without duplicating or rewriting content. Previous/next page controls, arrow/Page Up/Page Down/Home/End keys, touch swipes and Go to page navigate real rendered pages. Page counts are measured from rendered fragments, including paragraphs split across columns. Layout updates include a bounded timer fallback for browsers that throttle animation frames while a modal settings panel is open. Character anchors retain the passage through appearance changes, rotation and fullscreen. Notes, highlights and imported legacy bookmarks keep their original block anchors.
+
+Fullscreen removes the reader header and sidebar, fills the visual viewport, preserves essential bottom controls and supports native standard/WebKit APIs with navigation UI hidden where supported. Installed PWAs use their existing app window. Safari browser tabs that lack native fullscreen still get an expanded reading surface; iPhone browser bars require launching from the Home Screen.
+
+Run `python3 scripts/verify-reader-pilot.py` against a static server, setting `DEMAHS_TEST_URL` if necessary. `DEMAHS_TEST_BROWSER=webkit` selects Safari’s rendering engine. Checks cover original content preservation, every chapter-text glyph fitting within its rendered page, real page counts/navigation, phone landscape/portrait layouts, fullscreen entry/exit, PWA fallback and rotation, large text/spacing reflow, bookmarks/resume, persistent annotations, search results, cover filtering, library order and overflow. Earlier pilot checks also covered the dictionary and external comment form using intercepted responses. No test submits a real comment. Physical Home Screen testing remains outstanding.
+
+The supplied illuminated-manuscript reference guides the parchment, dark-and-gold frame, celestial panorama, illustrated navigation and page controls, using existing artwork. Discussion and associated original links remain available through Get in touch, retaining their original destinations. The service worker uses a new cache version and includes the new assets so installed readers can update.
+
+## Personal reading tools
+
+Bookmarks, Notes, Highlights, Dictionary and Saved definitions appear in the desktop sidebar or in a shortcut row on small screens. The chapter panel lists every chapter in reading order. Search the writing covers the current chapter or the complete work. Collection search reads all 33 original chapter sources and the three introductory manuscripts, including quotations, on demand. Result snippets come directly from those sources.
+
+Tap a highlighted passage or choose Add note on its Highlights card. The note retains the original chapter and passage even when created from another chapter. Selecting the same highlight again opens its note for editing. Removing a highlight keeps the note in Notes.
+
+The notes panel exports all notes, any checked selection, or one note as a local plain-text or JSON download. Exports contain the note, selected passage, work title and source link. They do not send notes to a service. Highlights have a small red × inside a 44-pixel remove button, plus Share and Copy actions. Removing an imported highlight remains effective after reload without deleting original legacy storage; the import marker prevents it reappearing. Sharing opens the device share menu where available and falls back to copying the exact passage and source link. Cancelling a share does not copy it.
+
+Dictionary results can be saved individually to Saved definitions, with exact provider wording, examples, source and supplied license information. These records persist in the existing annotations storage alongside notes/highlights, are readable offline and can be removed. Failed lookups never generate a substitute definition.
+
+`python3 scripts/verify-reader-tools.py` verifies both search scopes, genuine TXT/JSON downloads, exact export selection, share payload/copy fallback, imported-highlight deletion after reload, saved-definition persistence/offline access/removal, source/license display, failed lookups and mobile navigation. The same `DEMAHS_TEST_URL` and `DEMAHS_TEST_BROWSER` overrides apply. Dictionary, clipboard and native sharing are intercepted in these tests; no external message or comment is sent.
+
+## Ivory manuscript refinement
+
+The opening panorama spans the full reading surface and fades into ivory. Selectable writing remains in the measured columns, with a default width of 84ch; the prior inherited 65ch default upgrades while other custom widths remain intact. Dark reading mode remains available. The interface uses green and gold, with a local, scalable ornamental vine at each margin. The chapter drawer uses compact illustrated links with full portrait covers and larger semantic section headings; the library shelves are denser while retaining their artwork and original destinations.
+
+On phone-sized fullscreen layouts, the top and bottom controls overlay a stable page and fade after about 1.1 seconds. Tap the page or bottom handle to restore them. Controls stay visible while typing, selecting text, using a dialog or navigating with the keyboard. Bar visibility never changes the book’s page geometry. Swipes are handled in the capture phase so text-selection handlers cannot swallow page turns; vertical gestures, long-press selection and multitouch retain their usual roles.
+
+Go to page preserves its typed value and freezes the current book geometry during a software-keyboard resize. On submit it resolves the requested page before restoring responsive layout, waiting until keyboard viewport changes settle. Dismissing an edit without submitting restores the actual current number.
+
+`python3 scripts/verify-reader-polish.py` checks image coverage/fade, default/custom width handling, decorative hit testing, fullscreen bar visibility without repagination, both swipe directions over chapter text (including Chromium’s actual touch pipeline), simulated visual-keyboard transitions, correct page jumps and compact chapter headings/covers. Chromium and WebKit checks complement the source/annotation/export regressions. Physical device testing remains available through the Advice pilot.
+
+## Continuous reading, search and desktop efficiency
+
+Reading layout offers Pages and Continuous scroll. Continuous mode measures the same rendered columns, then adds empty semantic separators at the real text offsets between them. Those dividers distinguish both the preceding page’s end and the next page’s beginning. The original paragraph nodes and text remain intact. Wheel/touch scrolling updates the current page and actual scroll progress, while previous/next and Go to page move to those boundaries. Positions, appearance choices, bookmarks, notes and highlights survive switching layouts. Boundary and paragraph geometry is cached so scrolling avoids remeasuring the entire chapter.
+
+Bookmark cards have a small red × inside a 44-pixel remove control at the bottom right. Search stores up to twelve previous queries locally, including their chapter/collection scope, with replay and clear actions. Every literal occurrence in the chapter is highlighted, with a distinct current match and wrapping next/previous controls. Clearing a search retains personal highlights and notes. Collection links seed the existing search controls on legacy chapter readers, preserving their presentation and URLs.
+
+Desktop inspection found a hidden homepage canvas still redrawing, visible atmosphere work proportional to screen size, more eager large-cover downloads, and an offline worker that bypassed artwork/font caches on every request. Shared appearance code now skips hidden starfields, caps the visible legacy sky at twenty updates per second and pauses it when the tab is hidden. Large blurred nebula layers remain static and the navigation header avoids backdrop rasterisation. Chapter covers load only as they approach the visible shelf/drawer; their original full-quality files remain unchanged. The offline worker caches artwork/fonts for repeat use, refreshing them through each versioned install, and warms the complete offline collection using three low-priority requests at a time. Documents and scripts retain network-first freshness.
+
+In local Chromium checks, the hidden homepage made zero redraws; the library made sixteen sky redraws in approximately 1.2 seconds at 1920×1080. After off-screen cover deferral, a cold desktop library sample transferred about 0.22 MB during its initial ~1.2-second observation, compared with about 2.6 MB before this change in the same local setup. Warm image/font requests made no additional HTTP requests, and all offline assets and reader navigation remained functional. These findings identify avoidable site work rather than diagnosing the user’s PC hardware or network.
+
+Run `scripts/verify-continuous-search.py` for both layouts, keyboard jumps, paragraph preservation, bookmark deletion, occurrence navigation, search history, literal queries and legacy search links. Run `scripts/verify-site-performance.py` for measured canvas activity, complete offline caching and server-counted warm image/font requests. The existing Chromium/WebKit reader, selection, export, dictionary and mobile tests continue to apply.
+
+
+## Artwork delivery and offline use
+
+Run `bash scripts/optimise-artwork.sh` with ImageMagick 7 after changing a homepage illustration or cover. Commit the generated WebPs under `assets/images/web/` along with their sources. The catalogue maps original covers to their smaller shelf images.
+
+The shared navigation registers the service worker after page load during idle time. Two low-priority fetches at a time populate the complete offline collection. Bump `CACHE_NAME` in `service-worker.js` when changing cached assets, including scripts, styles and the catalogue. Verify with `python3 scripts/verify-site-performance.py` and, while serving the site on port 8000, `python3 scripts/verify-chapter-readers.py`.
+
+## Your Light, Daily Gem and offline books
+
+Your Light opens beneath The Lexicon in the Library. Select text and choose Your Light, use Add to Your Light on a saved highlight, or add highlights from the anthology itself. Copies, comments, standalone notes and page order are stored in this browser under `demahs.reader.your-light.v1`. Removing the original reader highlight leaves the book intact. Under Share, Save book downloads all pages and comments in order as a standalone HTML file. Email book prepares a draft in the reader’s mail app. Longer books can be downloaded there as an attachment.
+
+Daily Gem reads one complete paragraph from the chapter pages on each Library load. Every chapter on the shelves gets a turn. When a chapter has only empty or sample text, a previously populated chapter supplies the paragraph. To publish a chapter, put the writing in its existing `CHAPTER_TEXT` field, separating paragraphs with a blank line. There is no separate list of passages to update.
+
+Download library and Download chapter produce illustrated, self-contained HTML books. Open the file in a browser to read offline or print. Downloads contain published writing, artwork and the author credit. Personal annotations and Your Light are excluded. Unwritten chapters retain their place and display an availability notice.
+
+Run `python3 scripts/verify-anthology.py` against the local static server on port 8000 for desktop and phone checks of offline rotation, saved highlights, personal notes, print layout, sharing and downloads.
