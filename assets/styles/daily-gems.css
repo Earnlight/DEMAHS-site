@@ -112,6 +112,25 @@
 }
 .expression-save span { font:20px/1 Georgia,serif }
 .expression-actions :is(a,button):hover { filter:brightness(1.2) }
+.expression-another {
+  gap:9px;
+  min-width:132px;
+  padding:9px 19px;
+  border-color:#bf9a61;
+  border-radius:999px;
+  background:
+    linear-gradient(115deg, transparent 26%, #ffe0a724 49%, transparent 70%),
+    linear-gradient(180deg, #6a3849 0%, #512536 46%, #361724 52%, #482234 100%);
+  box-shadow:inset 0 1px 0 #ffe4a970, inset 0 0 0 3px #e4bb7122,
+    0 3px 8px #1b071880, 0 0 14px #e5b35b1c;
+  color:#fae5b4;
+  letter-spacing:.07em;
+  text-shadow:0 1px 2px #230c1b;
+  cursor:pointer;
+}
+.expression-another span { color:#edca88; font:20px/1 Georgia,serif }
+.expression-another:focus-visible { outline:2px solid #f9d694; outline-offset:3px }
+.expression-another:active { box-shadow:inset 0 2px 6px #1b071880, inset 0 0 0 3px #e4bb7122 }
 .expression-status:not(:empty) { margin-top:12px; font-size:18px }
 .gem-archive {
   margin:18px auto 0;
