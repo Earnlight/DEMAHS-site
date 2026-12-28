@@ -11,6 +11,7 @@ const rotationKey = 'demahs.library.expression.v1';
 const archiveKey = 'demahs.library.gems.v1';
 const dayMs = 86400000;
 const archiveDays = 11;
+const previewWordLimit = 60;
 const now = new Date();
 // Use a local calendar date, then count in UTC to avoid daylight-saving gaps.
 const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / dayMs;
@@ -109,12 +110,34 @@ async function randomGem(excludedQuote) {
   }
 }
 
+function showGemPreview(element, text) {
+  showPassage(element, text);
+  const lastWord = [...element.textContent.matchAll(/\S+/g)][previewWordLimit - 1];
+  if (!lastWord) return;
+
+  // Trim the rendered text so emphasis remains intact across the cutoff.
+  let end = lastWord.index + lastWord[0].length;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (end <= node.length) {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      range.setStart(node, end);
+      range.deleteContents();
+      element.append('…');
+      return;
+    }
+    end -= node.length;
+  }
+}
+
 const todayGem = await chooseToday() || await gemForDate(today);
 if (todayGem) {
   const picker = section.querySelector('#gem-date');
   const time = section.querySelector('time');
   const collection = section.querySelector('.expression-collection');
   const quote = section.querySelector('blockquote');
+  const quoteText = quote.querySelector('p');
   const gemLink = section.querySelector('.expression-source');
   const save = section.querySelector('.expression-save');
   const saved = section.querySelector('.expression-saved');
@@ -151,8 +174,8 @@ if (todayGem) {
       time.dateTime = new Date(day * dayMs).toISOString().slice(0, 10);
       time.textContent = dateFormat.format(day * dayMs);
     }
-    showPassage(quote.querySelector('p'), passage.anchor.quote);
-    quote.classList.toggle('expression-long', passage.anchor.quote.length > 210);
+    showGemPreview(quoteText, passage.anchor.quote);
+    quote.classList.toggle('expression-long', quoteText.textContent.length > 210);
     gemLink.href = sourceLink(passage);
     gemLink.title = 'Go to this gem in ' + passage.title;
     status.textContent = '';

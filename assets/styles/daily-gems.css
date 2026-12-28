@@ -6,6 +6,9 @@
 .library-opening::after { display:none }
 .library-intro > * { animation:none }
 .library-dedication {
+  display:grid;
+  justify-items:center;
+  gap:12px;
   max-width:440px;
   margin:16px auto 0;
   padding:10px 4px 12px;
@@ -14,6 +17,10 @@
   font:500 clamp(21px,2.3vw,28px)/1.38 'Cormorant Garamond',Georgia,serif;
   text-align:center;
 }
+.library-dedication-text {
+  text-box-trim:trim-both;
+  text-box-edge:cap text;
+}
 .library-dedication strong { color:#edcf91; font-weight:700 }
 .library-dedication .library-dedication-ending { display:inline-block; font-size:1.17em }
 .library-dedication-ornament {
@@ -21,11 +28,9 @@
   align-items:center;
   gap:10px;
   width:112px;
-  margin:0 auto 9px;
   color:#ccab69;
   font:12px/1 Georgia,serif;
 }
-.library-dedication-ornament:last-child { margin:9px auto 0 }
 .library-dedication-ornament::before,
 .library-dedication-ornament::after {
   content:'';
