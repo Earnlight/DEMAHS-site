@@ -86,7 +86,13 @@
   gap:12px 24px;
   flex-wrap:wrap;
 }
-.expression-source {
+.expression-navigation {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.expression-chapter {
   display:inline-flex;
   align-items:center;
   min-height:44px;
@@ -95,7 +101,7 @@
   text-decoration-color:#debd7d7a;
   color:#f1d392;
 }
-.expression-save, .expression-saved, .expression-another {
+.expression-save, .expression-saved, .expression-source, .expression-another {
   display:inline-flex;
   justify-content:center;
   align-items:center;
@@ -111,11 +117,11 @@
   letter-spacing:.03em;
 }
 .expression-save span { font:20px/1 Georgia,serif }
-.expression-actions :is(a,button):hover { filter:brightness(1.2) }
-.expression-another {
+.expression-chapter:hover, .expression-actions :is(a,button):hover { filter:brightness(1.2) }
+.expression-navigation :is(a,button) {
   gap:9px;
-  min-width:132px;
-  padding:9px 19px;
+  min-width:114px;
+  padding:9px 13px;
   border-color:#bf9a61;
   border-radius:999px;
   background:
@@ -128,9 +134,9 @@
   text-shadow:0 1px 2px #230c1b;
   cursor:pointer;
 }
-.expression-another span { color:#edca88; font:20px/1 Georgia,serif }
-.expression-another:focus-visible { outline:2px solid #f9d694; outline-offset:3px }
-.expression-another:active { box-shadow:inset 0 2px 6px #1b071880, inset 0 0 0 3px #e4bb7122 }
+.expression-navigation span { color:#edca88; font:20px/1 Georgia,serif }
+.expression-navigation :is(a,button):focus-visible { outline:2px solid #f9d694; outline-offset:3px }
+.expression-navigation :is(a,button):active { box-shadow:inset 0 2px 6px #1b071880, inset 0 0 0 3px #e4bb7122 }
 .expression-status:not(:empty) { margin-top:12px; font-size:18px }
 .gem-archive {
   margin:18px auto 0;
@@ -168,7 +174,7 @@
 @media (max-width:550px) {
   .realm-library > .library-opening:not(.realm-header) { padding-inline:14px }
   .library-opening .header-title { font-size:clamp(36px,10vw,46px) }
-  .expression-actions { flex-direction:column; gap:6px }
+  .expression-actions { flex-direction:column; gap:10px }
   #expression-title { font-size:clamp(18px,5.5vw,23px) }
 }
 .library-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 20px; margin-top:24px }
