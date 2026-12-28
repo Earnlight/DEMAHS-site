@@ -25,6 +25,7 @@
   color:#ccab69;
   font:12px/1 Georgia,serif;
 }
+.library-dedication-ornament:last-child { margin:9px auto 0 }
 .library-dedication-ornament::before,
 .library-dedication-ornament::after {
   content:'';
