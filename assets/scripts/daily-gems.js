@@ -96,14 +96,29 @@ async function gemForDate(day) {
   }
 }
 
+async function randomGem(excludedQuote) {
+  const candidates = [...chapters];
+  while (candidates.length) {
+    const index = Math.floor(Math.random() * candidates.length);
+    const [chapter] = candidates.splice(index, 1);
+    const blocks = (await passages(chapter)).filter(block => block.quote !== excludedQuote);
+    if (blocks.length) {
+      const anchor = blocks[Math.floor(Math.random() * blocks.length)];
+      return {...chapter, anchor};
+    }
+  }
+}
+
 const todayGem = await chooseToday() || await gemForDate(today);
 if (todayGem) {
   const picker = section.querySelector('#gem-date');
   const time = section.querySelector('time');
+  const collection = section.querySelector('.expression-collection');
   const quote = section.querySelector('blockquote');
   const link = section.querySelector('.expression-source');
   const save = section.querySelector('.expression-save');
   const saved = section.querySelector('.expression-saved');
+  const another = section.querySelector('.expression-another');
   const status = section.querySelector('.expression-status');
   let activeGem;
   let displayedDay = today;
@@ -114,6 +129,9 @@ if (todayGem) {
     const date = dateFormat.format(day * dayMs);
     picker.add(new Option(offset === 0 ? 'Today · ' + date : date, String(day)));
   }
+  const collectionOption = new Option('From the collection', '');
+  collectionOption.hidden = true;
+  collectionOption.disabled = true;
 
   function sync() {
     try { save.hidden = readBook().some(item => samePassage(item, activeGem)); }
@@ -124,8 +142,15 @@ if (todayGem) {
   function display(day, passage) {
     activeGem = passage;
     displayedDay = day;
-    time.dateTime = new Date(day * dayMs).toISOString().slice(0, 10);
-    time.textContent = dateFormat.format(day * dayMs);
+    if (day === null) picker.add(collectionOption);
+    else collectionOption.remove();
+    picker.value = day ?? '';
+    time.hidden = day === null;
+    collection.hidden = day !== null;
+    if (day !== null) {
+      time.dateTime = new Date(day * dayMs).toISOString().slice(0, 10);
+      time.textContent = dateFormat.format(day * dayMs);
+    }
     showPassage(quote.querySelector('p'), passage.anchor.quote);
     quote.classList.toggle('expression-long', passage.anchor.quote.length > 210);
     link.textContent = 'Read ' + passage.title + ' →';
@@ -141,12 +166,25 @@ if (todayGem) {
     const passage = day === today ? todayGem : await gemForDate(day);
     if (request !== requestId) return;
     if (!passage) {
-      picker.value = String(displayedDay);
+      picker.value = displayedDay ?? '';
       status.textContent = 'This gem could not be loaded. Try again when connected.';
       return;
     }
     rememberGem(day, passage);
     display(day, passage);
+  });
+
+  another.addEventListener('click', async () => {
+    const request = ++requestId;
+    status.textContent = 'Finding another gem…';
+    const passage = await randomGem(activeGem.anchor.quote);
+    if (request !== requestId) return;
+    if (!passage) {
+      picker.value = displayedDay ?? '';
+      status.textContent = 'No other gem is available right now.';
+      return;
+    }
+    display(null, passage);
   });
 
   save.addEventListener('click', () => {

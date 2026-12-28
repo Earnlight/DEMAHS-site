@@ -64,7 +64,7 @@
   letter-spacing:.045em;
   color:#f2d993;
 }
-#daily-expression time { font:500 12px 'Cinzel',serif; letter-spacing:.16em; color:#d0c29d }
+#daily-expression time, .expression-collection { font:500 12px 'Cinzel',serif; letter-spacing:.16em; color:#d0c29d }
 #daily-expression blockquote {
   margin:22px 0 20px;
   font:500 clamp(23px,2vw,29px)/1.42 'Cormorant Garamond',Georgia,serif;
@@ -95,7 +95,7 @@
   text-decoration-color:#debd7d7a;
   color:#f1d392;
 }
-.expression-save, .expression-saved {
+.expression-save, .expression-saved, .expression-another {
   display:inline-flex;
   justify-content:center;
   align-items:center;
