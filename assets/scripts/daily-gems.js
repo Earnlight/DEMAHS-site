@@ -115,7 +115,6 @@ if (todayGem) {
   const time = section.querySelector('time');
   const collection = section.querySelector('.expression-collection');
   const quote = section.querySelector('blockquote');
-  const chapterLink = section.querySelector('.expression-chapter');
   const gemLink = section.querySelector('.expression-source');
   const save = section.querySelector('.expression-save');
   const saved = section.querySelector('.expression-saved');
@@ -154,9 +153,8 @@ if (todayGem) {
     }
     showPassage(quote.querySelector('p'), passage.anchor.quote);
     quote.classList.toggle('expression-long', passage.anchor.quote.length > 210);
-    chapterLink.textContent = 'Read ' + passage.title + ' →';
-    chapterLink.href = passage.file + '?page=1';
     gemLink.href = sourceLink(passage);
+    gemLink.title = 'Read in ' + passage.title;
     status.textContent = '';
     sync();
   }
