@@ -154,7 +154,7 @@ if (todayGem) {
     showPassage(quote.querySelector('p'), passage.anchor.quote);
     quote.classList.toggle('expression-long', passage.anchor.quote.length > 210);
     gemLink.href = sourceLink(passage);
-    gemLink.title = 'Read in ' + passage.title;
+    gemLink.title = 'Go to this gem in ' + passage.title;
     status.textContent = '';
     sync();
   }

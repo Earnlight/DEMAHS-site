@@ -1,7 +1,7 @@
 // My Noegenesis — Service Worker
 // Caches all pages for offline use and fast loading
 
-const CACHE_NAME = 'demahs-reader-v44';
+const CACHE_NAME = 'demahs-reader-v45';
 
 // List every file in your site here
 const ASSETS = [
