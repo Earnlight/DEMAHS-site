@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exercise the Library and Your Light against the local static site in Chromium."""
+from datetime import datetime, timezone
 from pathlib import Path
 import os
 import re
@@ -20,6 +21,7 @@ def open_highlights(page):
 
 
 def check(page):
+    page.clock.install(time=datetime(2026, 3, 7, 18, tzinfo=timezone.utc))
     page.goto(BASE + '/library.html')
     expect(page.get_by_role('heading', name='Daily Gem')).to_be_visible()
     expression = page.locator('#daily-expression blockquote p')
@@ -30,12 +32,23 @@ def check(page):
     page.wait_for_function('navigator.serviceWorker.controller', timeout=90000)
     page.context.set_offline(True)
     page.reload()
+    expect(expression).to_have_text(first)
+    page.get_by_role('button', name='Another', exact=True).click()
+    expect(expression).not_to_have_text(first)
+    page.reload()
+    expect(expression).to_have_text(first)
+
+    page.clock.set_system_time(datetime(2026, 3, 8, 18, tzinfo=timezone.utc))
+    page.reload()
     expect(expression).to_be_visible()
+    expect(expression).not_to_have_text(first)
     second = expression.text_content()
-    assert second and second != first and 'placeholder' not in second
+    assert second and 'placeholder' not in second
     page.get_by_text('Previous Daily Gems', exact=True).click()
     picker = page.get_by_label('Choose a date')
     expect(picker.locator('option')).to_have_count(12)
+    picker.select_option(index=1)
+    expect(expression).to_have_text(first)
     picker.select_option(index=11)
     expect(page.locator('#daily-expression time')).to_have_attribute(
         'datetime', picker.evaluate('el => new Date(Number(el.value) * 86400000).toISOString().slice(0, 10)'))
@@ -331,5 +344,5 @@ with sync_playwright() as pw:
         cancelled = 'Transition was aborted because of invalid state. ViewTransition opt-in disabled'
         assert all(error == cancelled for error in errors), errors
         context.close()
-        print(f'PASS: offline rotation, anthology, notes and downloads at {width}×{height}', flush=True)
+        print(f'PASS: offline Daily Gems, anthology, notes and downloads at {width}×{height}', flush=True)
     browser.close()

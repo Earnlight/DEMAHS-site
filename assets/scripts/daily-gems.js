@@ -7,7 +7,6 @@ const chapters = [...document.querySelectorAll('.library-section .book-btn')].ma
   title: link.querySelector('.btn-title').textContent.trim()
 }));
 const advice = chapters.find(chapter => chapter.file === 'advice.html');
-const rotationKey = 'demahs.library.expression.v1';
 const archiveKey = 'demahs.library.gems.v1';
 const dayMs = 86400000;
 const archiveDays = 11;
@@ -26,11 +25,6 @@ function readStorage(key) {
   catch { return {}; }
 }
 
-function saveRotation(next) {
-  try { localStorage.setItem(rotationKey, JSON.stringify(next)); }
-  catch { history.replaceState({...history.state, expression:next}, ''); }
-}
-
 function chapterForDay(day) {
   return chapters[((day % chapters.length) + chapters.length) % chapters.length];
 }
@@ -43,30 +37,6 @@ function passages(chapter) {
     }));
   }
   return loadedChapters.get(chapter.file);
-}
-
-async function chooseToday() {
-  const state = history.state?.expression || readStorage(rotationKey);
-  const cursor = Number.isSafeInteger(state.next) ? state.next : today;
-  const offsets = {...state.offsets};
-  // Advance through the Library on refresh. Advice can supply a passage
-  // while other chapters are still awaiting their text.
-  const lastPublished = chapters.find(chapter => chapter.file === state.available);
-  for (const chapter of new Set([chapterForDay(cursor), lastPublished, advice])) {
-    if (!chapter) continue;
-    const blocks = await passages(chapter);
-    const start = Number.isSafeInteger(offsets[chapter.file]) ? offsets[chapter.file] : today;
-    for (let i = 0; i < blocks.length; i++) {
-      const index = (start + i) % blocks.length;
-      const anchor = blocks[index];
-      if (anchor.quote === state.last) continue;
-      offsets[chapter.file] = index + 1;
-      saveRotation({next:cursor + 1, offsets, last:anchor.quote,
-        available:blocks.length > 1 ? chapter.file : state.available});
-      return {...chapter, anchor};
-    }
-  }
-  saveRotation({...state, next:cursor + 1});
 }
 
 function rememberGem(day, passage) {
@@ -88,8 +58,7 @@ async function gemForDate(day) {
       typeof saved.anchor.quote === 'string' && saved.anchor.quote.trim()) {
     return {...source, anchor:saved.anchor};
   }
-  // Dates before the archive was installed, or days when the Library was
-  // closed, receive a date-based selection from the original chapter text.
+  // Pick by calendar date for new visits and dates without a saved gem.
   for (const chapter of new Set([chapterForDay(day), advice])) {
     if (!chapter) continue;
     const blocks = await passages(chapter);
@@ -131,7 +100,7 @@ function showGemPreview(element, text) {
   }
 }
 
-const todayGem = await chooseToday() || await gemForDate(today);
+const todayGem = await gemForDate(today);
 if (todayGem) {
   const picker = section.querySelector('#gem-date');
   const time = section.querySelector('time');
